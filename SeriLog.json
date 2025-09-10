@@ -1,0 +1,38 @@
+{
+  "Serilog": {
+    "One": {
+      "MinimumLevel": "Information",
+      "Enrich": [ "WithThreadId" ],
+      "WriteTo": [
+        {
+          "Name": "Console",
+          "Args": {
+            "outputTemplate": "{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] [ThreadId:{ThreadId}] {Message:lj}{NewLine}{Exception}"
+          }
+        },
+        {
+          "Name": "Async",
+          "Args": {
+            "bufferSize": 100,
+            "blockWhenFull": true,
+            "configure": [
+              {
+                "Name": "File",
+                "Args": {
+                  "path": "One_.log",
+                  "rollingInterval": "Day",
+                  "fileSizeLimitBytes": 20971520, //20M
+                  "rollOnFileSizeLimit": true,
+                  "retainedFileCountLimit": null, //file count no limit
+                  "buffered": false, //forbid internal buffer
+                  "flushToDiskInterval": 2, // second
+                  "outputTemplate": "{Timestamp:yyyy-MM-dd HH:mm:ss.fff} [{Level:u3}] [ThreadId:{ThreadId}] {Message:lj}{NewLine}{Exception}"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
